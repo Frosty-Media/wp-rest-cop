@@ -34,7 +34,7 @@
   },
   "require": {
     "php": "^8.3",
-    "dwnload/wp-settings-api": "^3.11",
+    "dwnload/wp-settings-api": "^4.2",
     "pimple/pimple": "~3.0",
     "symfony/http-foundation": "^7.4 || ^8.1.11",
     "thefrosty/wp-utilities": "^3.10"
