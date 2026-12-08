@@ -6,31 +6,29 @@ namespace FrostyMedia\WpRestCop;
 
 use FrostyMedia\WpRestCop\RestApi\MeterMaid;
 use FrostyMedia\WpRestCop\RestApi\Rules\IpRules;
-use Pimple\Container as PimpleContainer;
-use Pimple\ServiceProviderInterface;
-use Symfony\Component\HttpFoundation\Request;
+use TheFrosty\WpUtilities\Plugin\DefaultServiceProvider;
 
 /**
  * Class ServiceProvider
+ * Container entries for the plugin, plus wp-utilities' defaults (incl. `self::REQUEST`).
  * @package FrostyMedia\WpRestCop
  */
-class ServiceProvider implements ServiceProviderInterface
+class ServiceProvider extends DefaultServiceProvider
 {
 
     public const string IP_RULES = 'ip_rules';
     public const string METER_MAID = 'meter_maid';
-    public const string REQUEST = 'request';
 
     /**
-     * Register services.
-     * @param PimpleContainer $pimple Container instance.
+     * Container entries (shared factories).
+     * @return array<string, callable>
      */
-    public function register(PimpleContainer $pimple): void
+    public function getDefinitions(): array
     {
-        $pimple[self::IP_RULES] = static fn(): IpRules => new IpRules();
-
-        $pimple[self::METER_MAID] = static fn(): MeterMaid => new MeterMaid();
-
-        $pimple[self::REQUEST] = static fn(): Request => Request::createFromGlobals();
+        return [
+            ...parent::getDefinitions(),
+            self::IP_RULES => static fn(): IpRules => new IpRules(),
+            self::METER_MAID => static fn(): MeterMaid => new MeterMaid(),
+        ];
     }
 }
