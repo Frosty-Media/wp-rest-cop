@@ -13,6 +13,7 @@
  * Requires PHP: 8.4
  * Plugin URI: https://github.com/Frosty-Media/wp-rest-cop
  * GitHub Plugin URI: https://github.com/Frosty-Media/wp-rest-cop
+ * Update URI: https://github.com/Frosty-Media/wp-rest-cop
  * Primary Branch: develop
  * Release Asset: true
  */
@@ -25,6 +26,8 @@ use Dwnload\WpSettingsApi\WpSettingsApi;
 use FrostyMedia\WpRestCop\RestApi\Officer;
 use ReflectionMethod;
 use TheFrosty\WpUtilities\Plugin\PluginFactory;
+use TheFrosty\WpUtilities\Utils\Composer;
+use TheFrosty\WpUtilities\WpAdmin\DisablePluginAutoUpdates;
 use TheFrosty\WpUtilities\WpAdmin\DisablePluginUpdateCheck;
 use WP_CLI;
 use function add_action;
@@ -37,9 +40,12 @@ if (is_readable(__DIR__ . '/vendor/autoload.php')) {
 $plugin = PluginFactory::create('wp-rest-cop');
 $plugin->addServiceProvider(new ServiceProvider());
 $container = $plugin->getContainer();
+// Composer installs are updated by Composer, so keep WordPress from offering or auto-installing updates.
+$is_composer_install = Composer::isComposerInstall($plugin);
 
 $plugin
-    ->add(new DisablePluginUpdateCheck())
+    ->addIfCondition(DisablePluginUpdateCheck::class, $is_composer_install)
+    ->addIfCondition(DisablePluginAutoUpdates::class, $is_composer_install)
     ->add(new Settings\Settings())
     ->add(new WpSettingsApi(Settings\Settings::factory($plugin)))
     ->addOnHook(Officer::class, 'rest_api_init', priority: 5, args: [$container])
