@@ -10,7 +10,7 @@
  * License URI: http://www.gnu.org/licenses/gpl-2.0.html
  * Requires at least: 6.8
  * Tested up to: 7.2.0
- * Requires PHP: 8.3
+ * Requires PHP: 8.4
  * Plugin URI: https://github.com/Frosty-Media/wp-rest-cop
  * GitHub Plugin URI: https://github.com/Frosty-Media/wp-rest-cop
  * Primary Branch: develop
@@ -35,8 +35,8 @@ if (is_readable(__DIR__ . '/vendor/autoload.php')) {
 }
 
 $plugin = PluginFactory::create('wp-rest-cop');
+$plugin->addServiceProvider(new ServiceProvider());
 $container = $plugin->getContainer();
-$container->register(new ServiceProvider());
 
 $plugin
     ->add(new DisablePluginUpdateCheck())
