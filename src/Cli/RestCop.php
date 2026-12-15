@@ -156,7 +156,7 @@ class RestCop
      *
      * @param string $key Option name.
      * @param array $args Option values.
-     * @param boolean $delete Optional. Whether the passed values should be deleted from existing values.
+     * @param bool $delete Optional. Whether the passed values should be deleted from existing values.
      *  Default is to merge them.
      */
     protected function updateOption(string $key, array $args, bool $delete = false): void

@@ -43,17 +43,11 @@ class IpRules implements IpRulesInterface
         }
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public function check(string $ip): bool
     {
         return !((!empty($this->allow) && !$this->isAllowed($ip)) || (!empty($this->deny) && $this->isDenied($ip)));
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public function allow(array|string $ip): static
     {
         $allowed = is_string($ip) ? [$ip] : $ip;
@@ -61,9 +55,6 @@ class IpRules implements IpRulesInterface
         return $this;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public function deny(array|string $ip): static
     {
         $denied = is_string($ip) ? [$ip] : $ip;
@@ -87,17 +78,11 @@ class IpRules implements IpRulesInterface
         return $this->deny;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public function isAllowed(string $ip): bool
     {
         return in_array($ip, $this->allow, true);
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public function isDenied(string $ip): bool
     {
         return in_array($ip, $this->deny, true);

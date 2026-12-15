@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-
 namespace FrostyMedia\WpRestCop\Models;
 
 use TheFrosty\WpUtilities\Models\BaseModel;
