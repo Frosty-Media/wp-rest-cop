@@ -91,7 +91,7 @@ class Meter implements JsonSerializable
      */
     public function isLimitExceeded(): bool
     {
-        return apply_filters('wp_rest_cop_is_limit_exceeded', (0 > $this->getRemaining()), $this->getId(), $this);
+        return apply_filters('wp_rest_cop_is_limit_exceeded', 0 > $this->getRemaining(), $this->getId(), $this);
     }
 
     /**
