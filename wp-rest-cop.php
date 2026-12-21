@@ -63,5 +63,5 @@ register_activation_hook(__FILE__, static function () use ($container): void {
 add_action('cli_init', static function () use ($container): void {
     $initializeIpRules = new ReflectionMethod(Officer::class, 'initializeIpRules');
     $initializeIpRules->invoke(new Officer($container));
-    WP_CLI::add_command('restcop', (new Cli\RestCop())->setContainer($container));
+    WP_CLI::add_command('restcop', new Cli\RestCop()->setContainer($container));
 });
