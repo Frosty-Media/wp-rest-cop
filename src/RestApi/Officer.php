@@ -15,7 +15,6 @@ use TheFrosty\WpUtilities\Plugin\HttpFoundationRequestTrait;
 use WP_Error;
 use WP_Http;
 use WP_REST_Request;
-use WP_REST_Response;
 use WP_REST_Server;
 use function apply_filters;
 use function array_merge;
@@ -208,13 +207,13 @@ class Officer extends AbstractContainerProvider implements HttpFoundationRequest
      * @param mixed $response Response.
      * @param WP_REST_Server $server Server instance.
      * @param WP_REST_Request $request Request used to generate the response.
-     * @return WP_REST_Response|null
+     * @return mixed
      */
     protected function maybeThrottleRequest(
         mixed $response,
         WP_REST_Server $server,
         WP_REST_Request $request
-    ): ?WP_REST_Response {
+    ): mixed {
         /**
          * Allow skipping throttle for certain requests or if the interval is -1.
          */
