@@ -99,7 +99,7 @@ class RestCop
             esc_html__('Source', 'wp-rest-cop'),
         ];
 
-        $settings = Options::getOption(Settings::SETTINGS);
+        $settings = $this->getSettings();
         $action_l10n = esc_html__('ALLOW', 'wp-rest-cop');
         foreach ($this->getRules()->getAllowed() as $ip) {
             $source = 'code';
@@ -140,7 +140,7 @@ class RestCop
      */
     public function set(array $args): void
     {
-        $settings = Options::getOption(Settings::SETTINGS);
+        $settings = $this->getSettings();
 
         if (!in_array($args[0], [Settings::SETTING_INTERVAL, Settings::SETTING_LIMIT], true)) {
             WP_CLI::error(sprintf(esc_html__('%s is not a valid setting.', 'wp-rest-cop'), $args[0]));
@@ -161,11 +161,11 @@ class RestCop
      */
     protected function updateOption(string $key, array $args, bool $delete = false): void
     {
-        $update = static function (string $key) use ($args, $delete): void {
-            $settings = Options::getOption(Settings::SETTINGS);
+        $update = function (string $key) use ($args, $delete): void {
+            $settings = $this->getSettings();
             $ips = $settings[$key] ?? [];
             $ips = $delete ? array_diff($ips, $args) : array_merge($ips, $args);
-            $settings[$key] = array_unique(array_filter($ips));
+            $settings[$key] = array_values(array_unique(array_filter($ips)));
             update_option(Settings::SETTINGS, $settings);
         };
 
@@ -177,6 +177,23 @@ class RestCop
                 $update(Settings::SETTING_DENY_RULES);
                 break;
         }
+    }
+
+    /**
+     * Get the saved settings, with every key the commands read.
+     * @return array<string, mixed>
+     */
+    private function getSettings(): array
+    {
+        return array_merge(
+            [
+                Settings::SETTING_INTERVAL => Settings::DEFAULT_INTERVAL,
+                Settings::SETTING_LIMIT => Settings::DEFAULT_LIMIT,
+                Settings::SETTING_ALLOW_RULES => [],
+                Settings::SETTING_DENY_RULES => [],
+            ],
+            array_filter((array)Options::getOptions(Settings::SETTINGS))
+        );
     }
 
     /**

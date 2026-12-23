@@ -15,7 +15,6 @@ use TheFrosty\WpUtilities\Plugin\HttpFoundationRequestTrait;
 use WP_Error;
 use WP_Http;
 use WP_REST_Request;
-use WP_REST_Response;
 use WP_REST_Server;
 use function apply_filters;
 use function array_merge;
@@ -164,13 +163,15 @@ class Officer extends AbstractContainerProvider implements HttpFoundationRequest
             $settings = [
                 Settings::SETTING_INTERVAL => Settings::DEFAULT_INTERVAL,
                 Settings::SETTING_LIMIT => Settings::DEFAULT_LIMIT,
-                Settings::SETTING_ALLOW_RULES => ['127.0.0.1', '::1'],
+                Settings::SETTING_ALLOW_RULES => [],
                 Settings::SETTING_DENY_RULES => [],
             ];
             update_option(Settings::SETTINGS, $settings);
         }
 
-        $this->setInterval($settings[Settings::SETTING_INTERVAL])->setLimit($settings[Settings::SETTING_LIMIT]);
+        $this
+            ->setInterval($settings[Settings::SETTING_INTERVAL] ?? Settings::DEFAULT_INTERVAL)
+            ->setLimit($settings[Settings::SETTING_LIMIT] ?? Settings::DEFAULT_LIMIT);
     }
 
     /**
@@ -208,13 +209,13 @@ class Officer extends AbstractContainerProvider implements HttpFoundationRequest
      * @param mixed $response Response.
      * @param WP_REST_Server $server Server instance.
      * @param WP_REST_Request $request Request used to generate the response.
-     * @return WP_REST_Response|null
+     * @return mixed
      */
     protected function maybeThrottleRequest(
         mixed $response,
         WP_REST_Server $server,
         WP_REST_Request $request
-    ): ?WP_REST_Response {
+    ): mixed {
         /**
          * Allow skipping throttle for certain requests or if the interval is -1.
          */
@@ -267,9 +268,12 @@ class Officer extends AbstractContainerProvider implements HttpFoundationRequest
             $ips = $request->get_attributes()[IpRulesInterface::IPS];
         }
 
+        // A copy, so one route's rules don't apply to the other routes of a batch request.
         /** @var \FrostyMedia\WpRestCop\RestApi\Rules\IpRules $rules */
-        $rules = $this->getContainer()->get(ServiceProvider::IP_RULES);
-        if (!$ips instanceof IpRulesInterface) {
+        $rules = clone $this->getContainer()->get(ServiceProvider::IP_RULES);
+        if ($ips instanceof IpRulesInterface) {
+            $rules->allow($ips->getAllowed())->deny($ips->getDenied());
+        } else {
             $rules->allow($ips[IpRulesInterface::ALLOW] ?? '')->deny($ips[IpRulesInterface::DENY] ?? '');
         }
 

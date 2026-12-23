@@ -133,9 +133,11 @@ class Settings extends AbstractContainerProvider
             new SettingField([
                 SettingField::NAME => self::SETTING_ALLOW_RULES,
                 SettingField::LABEL => esc_html__('Allow', 'wp-rest-cop'),
-                SettingField::DESC => esc_html__('The IPs to allow.', 'wp-rest-cop'),
+                SettingField::DESC => esc_html__(
+                    'Only these IPs can use the REST API. Leave it empty to allow every IP that is not denied.',
+                    'wp-rest-cop'
+                ),
                 SettingField::TYPE => FieldTypes::FIELD_TYPE_TEXT_ARRAY,
-                SettingField::DEFAULT => ['127.0.0.1', '::1'],
                 SettingField::SECTION_ID => $section_id,
             ])
         );
