@@ -27,6 +27,7 @@ use function is_user_logged_in;
 use function rest_authorization_required_code;
 use function rest_convert_error_to_response;
 use function sprintf;
+use function TheFrosty\WpUtilities\getIpAddress;
 use function update_option;
 use const FILTER_VALIDATE_BOOLEAN;
 
@@ -86,17 +87,13 @@ class Officer extends AbstractContainerProvider implements HttpFoundationRequest
 
     /**
      * Retrieve the current client's IP address.
-     * @return string
+     * Forwarded headers are only used when the request comes from Cloudflare or from a proxy listed in the
+     * `thefrosty/wp_utilities/trusted_proxies` filter, since any client can send them.
+     * @return string An empty string when the address isn't valid.
      */
     public function getIpAddress(): string
     {
-        $request = $this->getRequest();
-        $ip = $request->server->get('REMOTE_ADDR');
-        if ($request->server->has('HTTP_X_FORWARDED_FOR')) {
-            $ip = $request->server->get('HTTP_X_FORWARDED_FOR');
-        }
-
-        return $ip;
+        return getIpAddress($this->getRequest()) ?? '';
     }
 
     /**
