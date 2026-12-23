@@ -56,7 +56,6 @@ class Meter implements JsonSerializable
      *     'X-Rate-Limit-Remaining': int,
      *     'X-Rate-Limit-Reset': int,
      *     'X-Rate-Limit-Rules': 'Ip',
-     *     'X-RateLimit-Remaining'?: 0
      * }
      */
     public function getHeaders(): array
@@ -70,7 +69,7 @@ class Meter implements JsonSerializable
 
         if ($this->isLimitExceeded()) {
             $headers['Retry-After'] = $this->getReset();
-            $headers['X-RateLimit-Remaining'] = 0;
+            $headers['X-Rate-Limit-Remaining'] = 0;
         }
 
         return $headers;
