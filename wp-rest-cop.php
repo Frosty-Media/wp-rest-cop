@@ -3,7 +3,7 @@
  * Plugin Name: WP REST Cop
  * Plugin URI: https://github.com/Frosty-Media/wp-rest-cop
  * Description: Manage access to the WP REST API.
- * Version: 2.1.1
+ * Version: 2.1.2
  * Author: Austin Passy
  * Author URI: https://austin.passy.co
  * License: GPL-2.0+
