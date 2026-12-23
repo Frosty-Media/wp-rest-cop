@@ -112,6 +112,18 @@ The opposite is true when denying IP addresses. All IPs not in the blocklist wil
 
 Global IP rules can also be configured with the built-in [WP CLI commands](#wp-cli-commands).
 
+### Sites Behind a Proxy
+
+The client's IP address is the one that connected to the server. `X-Forwarded-For` is ignored unless the request comes
+from a proxy you trust, because any client can send that header. Cloudflare is recognized automatically; list any other
+proxy or load balancer (IP addresses or CIDR ranges):
+
+```php
+<?php
+
+add_filter('thefrosty/wp_utilities/trusted_proxies', static fn(): array => ['10.0.0.0/8']);
+```
+
 ### Route Configuration
 
 Routes may also be configured with their own IP rules:
