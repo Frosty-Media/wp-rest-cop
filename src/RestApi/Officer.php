@@ -163,13 +163,15 @@ class Officer extends AbstractContainerProvider implements HttpFoundationRequest
             $settings = [
                 Settings::SETTING_INTERVAL => Settings::DEFAULT_INTERVAL,
                 Settings::SETTING_LIMIT => Settings::DEFAULT_LIMIT,
-                Settings::SETTING_ALLOW_RULES => ['127.0.0.1', '::1'],
+                Settings::SETTING_ALLOW_RULES => [],
                 Settings::SETTING_DENY_RULES => [],
             ];
             update_option(Settings::SETTINGS, $settings);
         }
 
-        $this->setInterval($settings[Settings::SETTING_INTERVAL])->setLimit($settings[Settings::SETTING_LIMIT]);
+        $this
+            ->setInterval($settings[Settings::SETTING_INTERVAL] ?? Settings::DEFAULT_INTERVAL)
+            ->setLimit($settings[Settings::SETTING_LIMIT] ?? Settings::DEFAULT_LIMIT);
     }
 
     /**
