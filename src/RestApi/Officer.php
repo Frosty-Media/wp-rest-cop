@@ -266,9 +266,12 @@ class Officer extends AbstractContainerProvider implements HttpFoundationRequest
             $ips = $request->get_attributes()[IpRulesInterface::IPS];
         }
 
+        // A copy, so one route's rules don't apply to the other routes of a batch request.
         /** @var \FrostyMedia\WpRestCop\RestApi\Rules\IpRules $rules */
-        $rules = $this->getContainer()->get(ServiceProvider::IP_RULES);
-        if (!$ips instanceof IpRulesInterface) {
+        $rules = clone $this->getContainer()->get(ServiceProvider::IP_RULES);
+        if ($ips instanceof IpRulesInterface) {
+            $rules->allow($ips->getAllowed())->deny($ips->getDenied());
+        } else {
             $rules->allow($ips[IpRulesInterface::ALLOW] ?? '')->deny($ips[IpRulesInterface::DENY] ?? '');
         }
 
