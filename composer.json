@@ -39,7 +39,7 @@
     "php": "^8.4",
     "dwnload/wp-settings-api": "^4.3",
     "php-di/php-di": "^7.1",
-    "thefrosty/wp-utilities": "^4.4"
+    "thefrosty/wp-utilities": "^4.8.4"
   },
   "require-dev": {
     "php-stubs/wordpress-stubs": "~7.1",
