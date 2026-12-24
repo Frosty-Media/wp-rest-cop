@@ -27,6 +27,7 @@ use FrostyMedia\WpRestCop\RestApi\Officer;
 use ReflectionMethod;
 use TheFrosty\WpUtilities\Plugin\PluginFactory;
 use TheFrosty\WpUtilities\Utils\Composer;
+use TheFrosty\WpUtilities\WpAdmin\AddPluginIcons;
 use TheFrosty\WpUtilities\WpAdmin\DisablePluginAutoUpdates;
 use TheFrosty\WpUtilities\WpAdmin\DisablePluginUpdateCheck;
 use WP_CLI;
@@ -46,6 +47,7 @@ $is_composer_install = Composer::isComposerInstall($plugin);
 $plugin
     ->addIfCondition(DisablePluginUpdateCheck::class, $is_composer_install)
     ->addIfCondition(DisablePluginAutoUpdates::class, $is_composer_install)
+    ->add(new AddPluginIcons([AddPluginIcons::ICON_SVG => $plugin->getUrl('assets/icon.svg')]))
     ->add(new Settings\Settings())
     ->add(new WpSettingsApi(Settings\Settings::factory($plugin)))
     ->addOnHook(Officer::class, 'rest_api_init', priority: 5, args: [$container])
