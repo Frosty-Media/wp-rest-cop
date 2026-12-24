@@ -16,6 +16,12 @@ use TheFrosty\WpUtilities\Plugin\DefaultServiceProvider;
 class ServiceProvider extends DefaultServiceProvider
 {
 
+    /**
+     * AddPluginIcons' key for an SVG icon. Its own constant is new in wp-utilities 4.8.4, and another plugin can load
+     * an older version of that class.
+     */
+    public const string ICON_SVG = 'svg';
+
     public const string IP_RULES = 'ip_rules';
     public const string METER_MAID = 'meter_maid';
 
