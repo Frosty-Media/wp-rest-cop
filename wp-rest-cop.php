@@ -47,7 +47,7 @@ $is_composer_install = Composer::isComposerInstall($plugin);
 $plugin
     ->addIfCondition(DisablePluginUpdateCheck::class, $is_composer_install)
     ->addIfCondition(DisablePluginAutoUpdates::class, $is_composer_install)
-    ->add(new AddPluginIcons([AddPluginIcons::ICON_SVG => $plugin->getUrl('assets/icon.svg')]))
+    ->add(new AddPluginIcons([ServiceProvider::ICON_SVG => $plugin->getUrl('assets/icon.svg')]))
     ->add(new Settings\Settings())
     ->add(new WpSettingsApi(Settings\Settings::factory($plugin)))
     ->addOnHook(Officer::class, 'rest_api_init', priority: 5, args: [$container])
