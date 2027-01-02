@@ -42,6 +42,7 @@ jobs:
         if: github.event_name == 'pull_request'
         uses: thefrosty/wp-utilities-dev/actions/create-release@main
         with:
+          changelog-file: CHANGELOG.md # Nothing is released without the version's changes.
           files: ${{ steps.publish.outputs.files }}
 
       # Free plugin: the store's download links to the release's wp-rest-cop.zip asset. It doesn't get pre-releases.
@@ -56,4 +57,5 @@ jobs:
           download-id: '248090'
           username: ${{ secrets.EDD_STORE_USER }}
           application-password: ${{ secrets.EDD_STORE_APPLICATION_PASSWORD }}
+          changelog-source: file
           tag: ${{ steps.release.outputs.tag }}
